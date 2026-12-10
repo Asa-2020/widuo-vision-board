@@ -341,7 +341,12 @@ textarea.big{min-height:170px;max-height:260px}
 .zalo .zqr svg{width:100%;height:100%;display:block}
 .zalo p{margin:0 0 6px;font:500 14px/1.55 var(--sans);color:#3f3a58}
 .zalo p b{color:#2a6fb0}
-.zalo .zlink{display:block;font:600 12px/1.4 var(--sans);color:#2a6fb0;word-break:break-all}/* ===== Bảng màu pastel: hồng phấn, tím lavender, xanh mint (theo ảnh tham chiếu) ===== */
+.zalo .zlink{display:block;font:600 12px/1.4 var(--sans);color:#2a6fb0;word-break:break-all}/* thanh nút nằm cuối trang, không cố định */
+.bar{position:static!important;background:transparent!important;border-top:0!important;backdrop-filter:none!important;padding:8px 18px 28px!important}
+body{padding-bottom:24px!important}.ctop{display:flex!important;align-items:center;justify-content:center;gap:10px}
+.ctop .wlogo{width:26px;height:26px;border-radius:50%;flex:none;box-shadow:0 3px 8px -3px rgba(20,30,70,.5)}
+.wdi{display:inline-flex;align-items:center;justify-content:center;background:#fff!important;padding:0!important}
+.wdi .wlogo{width:100%;height:100%;border-radius:50%;display:block}/* ===== Bảng màu pastel: hồng phấn, tím lavender, xanh mint (theo ảnh tham chiếu) ===== */
 :root{--gd:#7a64b8;--line:#eadff0;--paper:#fbf6f9;--ink:#2d2a3a;--mute:#6c6680}
 body{background:radial-gradient(760px 420px at 100% -100px,rgba(233,220,255,.8),transparent 70%),radial-gradient(640px 380px at -10% 35%,rgba(255,225,232,.75),transparent 70%),radial-gradient(520px 320px at 100% 80%,rgba(214,240,228,.7),transparent 70%),var(--paper)}
 .bar{background:rgba(251,246,249,.94)}
@@ -543,7 +548,7 @@ const QS=[
   ['🤝','Có một nhóm nhỏ luôn nương tựa nhau','nhóm bạn nhỏ, vòng tròn chia sẻ'],
   ['☕','Gặp gỡ trò chuyện thong thả đều đặn','bàn gỗ, cà phê, tiếng cười'],
   ['💻','Có cộng đồng cùng học và kết nối trực tuyến','màn hình họp, nhóm trực tuyến']]},
- {id:'learn',area:'Học tập',t:'Bạn muốn học điều gì trong năm tới?',lead:'Chọn những điều bạn muốn học, và cả cách bạn muốn học.',o:[
+ {id:'learn',area:'Học tập',t:'Bạn muốn học (hay làm) điều gì trong năm tới?',lead:'Chọn những điều bạn muốn học, và cả cách bạn muốn học.',o:[
   ['💻','Học công nghệ và AI','laptop, màn hình sáng'],
   ['✍️','Học viết và kể chuyện','sổ tay, bút, trang giấy'],
   ['🗣️','Học một ngoại ngữ','sách ngoại ngữ, tai nghe'],
@@ -727,14 +732,14 @@ function field(label,id,val,onin,ph){const i=h('input',{id,type:'text',placehold
 function p1(){
  panel.append(
   h('section',{class:'cover big'},
-   h('p',{class:'ctop'},'Team Wi.Duo - Đồng Hành Khởi Sự tặng bạn'),
+   h('p',{class:'ctop'},h('img',{class:'wlogo',src:'icon/widuo-logo.png',alt:'Wi.Duo'}),h('span',null,'Team Wi.Duo - Đồng Hành Khởi Sự tặng bạn')),
    h('h1',{class:'ctitle'},h('span',{class:'l1'},'Vision'),h('span',{class:'l2'},'Board'),h('span',{class:'l3'},'BẢNG TẦM NHÌN VỀ CUỘC SỐNG MƠ ƯỚC'),h('i',{class:'spk s1','aria-hidden':'true'},'✦'),h('i',{class:'spk s2','aria-hidden':'true'},'✦'),h('i',{class:'spk s3','aria-hidden':'true'},'✧')),
    h('p',{class:'csub'},'Nhìn thấy trước điều bạn muốn'),
    floralSvg(),h('div',{class:'cline'})))}
 
 /* ====== Trang 2: Vision board là gì, ảnh để hình dung ====== */
 function p2(){
- const card=(c,ch,title,txt)=>h('div',{class:'tcell '+c},h('div',{class:'th'},ico('ti',ch),h('b',null,title)),h('span',null,txt));
+ const card=(c,ch,title,txt)=>h('div',{class:'tcell '+c},h('div',{class:'th'},ch==='WD'?h('span',{class:'ti wdi','aria-hidden':'true'},h('img',{class:'wlogo',src:'icon/widuo-logo.png',alt:'Wi.Duo'})):ico('ti',ch),h('b',null,title)),h('span',null,txt));
  panel.append(h('p',{class:'eyebrow'},'Cảm hứng'),h('h2',null,'Vài bảng để bạn ',h('em',null,'hình dung')),
   h('p',{class:'q'},'Mỗi bảng một phong cách. Lát nữa bạn sẽ chọn kiểu mình thích.'),
   h('div',{class:'shots'},TPLS.map(t=>h('figure',{class:'shot'},h('img',{src:t.img,alt:t.name,loading:'lazy'}),h('figcaption',null,t.name)))),
@@ -742,7 +747,7 @@ function p2(){
   h('div',{class:'trio'},
    card('c1','🖼️','Một tấm bảng hình ảnh','Gom hình ảnh và từ khóa về cuộc sống bạn muốn có. Treo nơi dễ thấy, mỗi sáng nhìn 1 đến 3 phút.'),
    card('c2','🧭','Dùng thế nào?','Trả lời các câu chỉ cần chạm, chọn mẫu, rồi chép câu lệnh để ChatGPT vẽ bảng cho bạn.'),
-   card('c3','🙏','Ai đồng hành?','Wi.Duo, cùng bạn từng bước đi.')),
+   card('c3','WD','Ai đồng hành?','Wi.Duo, cùng bạn từng bước đi.')),
   h('p',{class:'note'},'Bảng không phải lá bùa và không hứa kết quả, nó giúp bạn rõ hình, rõ hướng đi. Ảnh tham khảo sưu tầm trên Pinterest, bản quyền thuộc về tác giả gốc.'))}
 /* ====== Trang 3: về bạn ====== */
 function p3(){
