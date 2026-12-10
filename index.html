@@ -749,7 +749,7 @@ function field(label,id,val,onin,ph){const i=h('input',{id,type:'text',placehold
 function p1(){
  panel.append(
   h('section',{class:'cover big'},
-   h('p',{class:'ctop'},h('img',{class:'wlogo',src:'icon/widuo-logo.png',alt:'Wi.Duo'}),h('span',null,'Team Wi.Duo - Đồng Hành Khởi Sự tặng bạn')),
+   h('p',{class:'ctop'},h('img',{class:'wlogo',src:'icon/widuo-logo.png',alt:'Wi.Duo'}),h('span',null,'Wi.Duo - Đồng Hành Khởi Sự tặng bạn')),
    h('h1',{class:'ctitle'},h('span',{class:'l1'},'Vision'),h('span',{class:'l2'},'Board'),h('span',{class:'l3'},'BẢNG TẦM NHÌN VỀ CUỘC SỐNG MƠ ƯỚC'),h('i',{class:'spk s1','aria-hidden':'true'},'✦'),h('i',{class:'spk s2','aria-hidden':'true'},'✦'),h('i',{class:'spk s3','aria-hidden':'true'},'✧')),
    h('p',{class:'csub'},'Nhìn thấy trước điều bạn muốn'),
    floralSvg(),h('div',{class:'cline'})))}
@@ -840,7 +840,7 @@ function p5(){
    h('h2',null,(n?n+', b':'B')+'ạn đã đi đến cuối rồi!'),
    h('p',{class:'jl'},'Bạn vừa gọi tên được điều mình thật sự muốn. Đó là bước khó nhất.'),
    h('p',{class:'jb'},'Trân trọng bạn đã đón nhận'),h('p',{class:'signa'},'Wi.Duo')),
-  h('div',{class:'giftstage'},h('button',{class:'giftbtn',type:'button',onclick:()=>go(5),'aria-label':'Mở món quà của Team Wi.Duo'},ico('gi2','🎁'),h('b',null,'Bấm để mở quà'),h('span',null,'Thư chúc mừng viết riêng cho bạn'))))}
+  h('div',{class:'giftstage'},h('button',{class:'giftbtn',type:'button',onclick:()=>go(5),'aria-label':'Mở món quà của Wi.Duo'},ico('gi2','🎁'),h('b',null,'Bấm để mở quà'),h('span',null,'Thư chúc mừng viết riêng cho bạn'))))}
 
 /* ====== Trang 6: thư chúc mừng ====== */
 /* Biểu tượng ChatGPT vẽ lại đơn giản (sáu vòng đan nhau, màu xanh ngọc); không phải tệp logo chính thức */
@@ -879,7 +879,7 @@ async function drawLetter(cv,sc){try{await Promise.race([Promise.all(['800 40px 
  c.fillStyle='#8d79c9';c.font='500 22px '+SANS;c.fillText(new Date().toLocaleDateString('vi-VN'),X,1325)}
 
 function p6(){
- const cv=h('canvas',{id:'letter',width:540,height:720,role:'img','aria-label':'Thư chúc mừng gửi '+(S.name.trim()||'bạn')+' từ Team Wi.Duo'});drawLetter(cv,.5);
+ const cv=h('canvas',{id:'letter',width:540,height:720,role:'img','aria-label':'Thư chúc mừng gửi '+(S.name.trim()||'bạn')+' từ Wi.Duo'});drawLetter(cv,.5);
  const msg=h('p',{id:'status',role:'status'});const fb=h('div');
  const dl=h('button',{class:'btn primary',type:'button'},'Tải thư chúc mừng');
  dl.onclick=async()=>{const full=document.createElement('canvas');full.width=BW;full.height=BH;await drawLetter(full,1);
