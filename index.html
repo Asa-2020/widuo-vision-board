@@ -361,6 +361,7 @@ body{padding-bottom:24px!important}.ctop{display:flex!important;align-items:cent
 /* nút chép câu lệnh: xanh than */
 #copy,#next.navy{background:linear-gradient(135deg,#1f3466,#152448)!important;color:#fff!important;border-color:#152448!important;box-shadow:0 10px 20px -10px rgba(21,36,72,.7)!important}/* mọi nút chính: xanh than thay cho đen */
 .btn.primary,#next{background:linear-gradient(135deg,#1f3466,#152448)!important;color:#fff!important;border-color:#152448!important;box-shadow:0 10px 20px -10px rgba(21,36,72,.7)!important}header.top .brand{font-size:13.5px!important;letter-spacing:.1em!important;line-height:1.45!important;text-wrap:balance}
+.kwp .micwrap{margin-top:10px}.kwp .kwbtns{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;align-items:center}
 /* ===== Bảng màu pastel: hồng phấn, tím lavender, xanh mint (theo ảnh tham chiếu) ===== */
 :root{--gd:#7a64b8;--line:#eadff0;--paper:#fbf6f9;--ink:#2d2a3a;--mute:#6c6680}
 body{background:radial-gradient(760px 420px at 100% -100px,rgba(233,220,255,.8),transparent 70%),radial-gradient(640px 380px at -10% 35%,rgba(255,225,232,.75),transparent 70%),radial-gradient(520px 320px at 100% 80%,rgba(214,240,228,.7),transparent 70%),var(--paper)}
@@ -689,7 +690,7 @@ function kwPicker(pool,sel,label,onChange){
   chips.replaceChildren(...[...items,...extra].map(x=>h('button',{class:'chip',type:'button','aria-pressed':sel.includes(x)?'true':'false',onclick:function(){const p=sel.indexOf(x);if(p>=0)sel.splice(p,1);else sel.push(x);this.setAttribute('aria-pressed',sel.includes(x)?'true':'false');onChange&&onChange()}},x.charAt(0).toUpperCase()+x.slice(1))))};
  const add=()=>{const v=inp.value.trim();if(!v)return;if(!sel.includes(v))sel.push(v);inp.value='';draw();onChange&&onChange()};
  inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();add()}});
- box.append(chips,h('div',{class:'kwrow'},h('button',{class:'btn soft',type:'button',onclick:()=>{pg=(pg+1)%pages;draw()}},'↻ Đổi gợi ý khác'),inp,h('button',{class:'btn',type:'button',onclick:add},'Thêm')));
+ box.append(chips,micField(inp),h('div',{class:'kwrow kwbtns'},h('button',{class:'btn soft',type:'button',onclick:()=>{pg=(pg+1)%pages;draw()}},'↻ Đổi gợi ý khác'),h('button',{class:'btn',type:'button',onclick:add},'Thêm')));
  draw();return box}
 
 /* ====== Micro: bấm để nói, lời nói thành chữ ====== */
