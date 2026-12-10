@@ -513,7 +513,7 @@ input[type=text],textarea{border-color:#e4d9f0}
 'use strict';
 /* ====== Dữ liệu cố định ====== */
 const STEPS=['Mở đầu','Giới thiệu','Về bạn','11 câu','Chọn mẫu','Thư chúc mừng','Câu lệnh'];
-const KEY='vb-tamnhin.v4';
+const KEY='vb-tamnhin.v5';
 const QS=[
  {id:'career',area:'Sự nghiệp',t:'Bạn thấy mình có công việc, sự nghiệp gì?',lead:'Chọn bao nhiêu ô cũng được, chọn hết cũng không sao.',o:[
   ['🌱','Mới bắt đầu một việc mình thích, đang học và thử dần','bàn làm việc nhỏ gọn, cuốn sổ tay, cây non'],
@@ -578,13 +578,13 @@ const QS=[
   ['💬','Chia sẻ điều mình biết','buổi chia sẻ, sổ tay'],
   ['🎁','Làm ra những sản phẩm tử tế','sản phẩm thủ công, hộp quà'],
   ['👂','Ngồi lại và lắng nghe','hai người ngồi bên nhau']]},
- {id:'feel',area:'Cảm giác chung',t:'Bạn muốn cả năm tới mang cảm giác nào?',lead:'Chọn những cảm giác bạn muốn ở bên mình suốt năm.',o:[
-  ['🌤️','Nhẹ nhàng, thong thả','ánh sáng dịu, bầu trời trong'],
-  ['🔥','Tràn năng lượng và hăng hái','ánh nắng, chuyển động'],
-  ['🌿','Bình yên và chậm rãi','cây xanh, mặt hồ'],
-  ['✨','Rạng rỡ và tự tin','ánh sáng lấp lánh, nụ cười'],
-  ['🧡','Ấm áp và gần gũi','ánh đèn vàng, cái ôm'],
-  ['🦋','Tự do và thoải mái','cánh đồng, con đường mở']]},
+ {id:'space',area:'Không gian sống',t:'Bạn muốn sống và làm việc trong không gian nào?',lead:'Chọn những nơi bạn thấy mình thuộc về.',o:[
+  ['🏡','Nhà nhỏ ấm áp có vườn','nhà nhỏ, vườn hoa, đèn vàng'],
+  ['🏢','Căn hộ gọn gàng, nhiều ánh sáng','căn hộ sáng, cửa sổ lớn'],
+  ['🌊','Gần biển, nghe tiếng sóng','biển, ban công nhìn ra sóng'],
+  ['⛰️','Gần núi và cây xanh','núi, rừng, sương sớm'],
+  ['🌾','Miền quê yên tĩnh','đồng quê, con đường làng'],
+  ['💻','Góc làm việc riêng xinh xắn','bàn làm việc, cây xanh, đèn bàn']]},
  {id:'morning',area:'Lời nhắc mỗi sáng',t:'Bạn muốn nhắc mình điều gì mỗi sáng?',lead:'Chọn những câu bạn muốn nhìn thấy trên bảng.',o:[
   ['💪','Mình làm được','chữ viết tay "Mình làm được"'],
   ['🌱','Từng bước nhỏ cũng đủ','chữ viết tay "Từng bước nhỏ cũng đủ"'],
@@ -597,7 +597,8 @@ const NQ=QS.length;
 
 /* ====== Trạng thái ====== */
 const nowY=new Date().getFullYear();
-let S={step:0,sub:0,name:'',date:'Cuối năm '+(nowY+1),kws:[],tpl:'t6',q:QS.map(()=>({sel:[],txt:'',img:[]}))};
+const COLORS=['Cam hồng hoàng hôn','Xanh biển dịu','Hồng phấn','Trắng kem tối giản','Xanh lá tươi mát','Tím lavender','Vàng nắng','Xanh than và vàng đồng','Nâu đất ấm','Xanh mint','Đỏ cam rực rỡ','Trung tính tự nhiên'];
+let S={step:0,sub:0,name:'',date:'Cuối năm '+(nowY+1),kws:[],tpl:'t6',tones:[],q:QS.map(()=>({sel:[],txt:'',img:[]}))};
 try{const raw=localStorage.getItem(KEY);if(raw){const o=JSON.parse(raw);if(o&&o.q&&o.q.length===NQ)S=Object.assign(S,o)}}catch(e){}
 S.q=S.q.map(x=>Object.assign({sel:[],txt:'',img:[]},x));S.kws=S.kws||[];S.sub=Math.max(0,Math.min(NQ-1,S.sub||0));S.step=Math.max(0,Math.min(STEPS.length-1,S.step||0));
 let saveT;function save(){clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}},300)}
@@ -795,7 +796,7 @@ const IMGKW={
  friends:['hai tách cà phê','nhóm bạn cười vui','buổi picnic','tiệc trà nhỏ','vòng tròn chia sẻ','cái bắt tay','cuộc gọi video','chụp ảnh cả nhóm','chuyến đi chung','tấm thiệp viết tay','lớp học chung','cùng nấu ăn','cùng làm tình nguyện','góc quán quen','buổi họp lớp','nhóm đồng hành trực tuyến'],
  learn:['chồng sách','sổ tay ghi chép','laptop đang học','lớp học nhỏ','khóa học trực tuyến','thư viện','tai nghe học ngoại ngữ','bảng ghi chú','chứng chỉ nhỏ','buổi thực hành','người hướng dẫn ngồi cạnh','bút và giấy trắng','trợ lý AI trên màn hình','ghi âm bài giảng','buổi hội thảo','cây non đang lớn'],
  give:['đôi tay trao nhau','buổi chia sẻ','hộp quà tự làm','bữa ăn chia sẻ','cuốn sách trao tặng','nụ cười người nhận','nhóm tình nguyện','cầm tay chỉ việc','lớp học miễn phí','phong bì thiện nguyện','góp quỹ','cây trồng tặng','bàn trà lắng nghe','sổ hướng dẫn','giỏ quà nhỏ','thư tay'],
- feel:['ánh sáng dịu','bầu trời trong','mặt hồ yên','nụ cười rạng rỡ','ánh đèn vàng ấm','cánh đồng mở rộng','hoa nở trong vườn','bình minh trên biển','buổi chiều vàng nắng','cánh diều bay','đường lá rụng','ánh nến','bầu trời sau mưa','mây hồng hoàng hôn','dang tay giữa núi','vườn hoa'],
+ space:['nhà nhỏ có vườn','hiên nhà ngập nắng','cửa sổ nhìn ra cây','góc đọc sách','bàn làm việc gọn gàng','ban công cây xanh','căn bếp ấm','sân vườn buổi sáng','ngôi nhà gỗ','phòng khách đèn vàng','hồ nước trước nhà','hiên có xích đu','bàn trà ngoài sân','ngôi nhà bên biển','lối đi lát đá','phòng ngủ ngập nắng'],
  morning:['bình minh qua cửa sổ','tách trà nóng','cuốn sổ nhỏ','bàn tay đón nắng','chậu cây xanh','ly nước ấm','bó hoa tươi','cửa sổ mở','tờ lịch mới','bữa sáng nhỏ','giấy nhớ viết tay','đôi dép trước hiên','tia nắng đầu tiên','tiếng chim hót','bản nhạc nhẹ','chạy bộ buổi sớm']};
 
 function p4(){
@@ -818,7 +819,7 @@ function p4(){
   h('p',{class:'note'},'Câu nào chưa muốn trả lời thì bạn bỏ qua, không sao cả.'))}
 
 /* ====== Từ khóa tổng, lộ trình ====== */
-const AICON={travel:'✈️',career:'💼',money:'💰',health:'🌿',mind:'🕊️',family:'🏡',friends:'🤝',learn:'📚',give:'🎁',feel:'✨',morning:'☀️'};
+const AICON={travel:'✈️',career:'💼',money:'💰',health:'🌿',mind:'🕊️',family:'🏡',friends:'🤝',learn:'📚',give:'🎁',space:'🏡',morning:'☀️'};
 function allKws(){return[...new Set(S.kws.map(x=>x.trim()).filter(Boolean))].slice(0,10)}
 
 /* ====== Trang 5: lộ trình, chọn mẫu, chúc mừng, hộp quà ====== */
@@ -836,7 +837,8 @@ function p5(){
  panel.append(h('p',{class:'eyebrow'},'Bức tranh của bạn'),h('h2',null,'Lộ trình ',h('em',null,'của bạn')),
   stops.length?road:h('p',{class:'note warn'},'Bạn chưa chọn ô nào. Quay lại trả lời vài câu để lộ trình mang đúng điều của bạn nhé.'),
   h('h3',{class:'sec'},'Chọn mẫu bảng bạn thích'),
-  h('p',{class:'q'},'Chạm vào mẫu bạn muốn. ChatGPT sẽ vẽ bảng của bạn theo phong cách này.'),h('p',{class:'swipe'},'Vuốt sang ngang để xem đủ 5 mẫu →'),tg,
+  h('p',{class:'q'},'Chạm vào mẫu bạn muốn. ChatGPT sẽ vẽ bảng của bạn theo phong cách này.'),h('p',{class:'swipe'},'Vuốt sang ngang để xem đủ các mẫu →'),tg,
+  h('h3',{class:'sec'},'Chọn tông màu cho bảng'),h('p',{class:'q'},'Chạm vào tông màu bạn thích (chọn được nhiều). Bạn cũng có thể tự gõ hoặc nói màu mình muốn.'),kwPicker(COLORS,S.tones,'Tông màu của bảng',save),
   h('section',{class:'joy'},h('p',{class:'jk'},'Chúc mừng bạn'),
    h('h2',null,(n?n+', b':'B')+'ạn đã đi đến cuối rồi!'),
    h('p',{class:'jl'},'Bạn vừa gọi tên được điều mình thật sự muốn. Đó là bước khó nhất.'),
@@ -901,14 +903,14 @@ function buildPrompt(){
  QS.forEach((q,i)=>{const a=S.q[i],lb=a.sel.map(k=>q.o[k][1]),kw=a.sel.map(k=>q.o[k][2]),tx=a.txt.trim().replace(/\s+/g,' ').slice(0,400);
   if(!lb.length&&!tx&&!a.img.length)return;
   const im=a.img.length?'. Hình ảnh bạn đang tưởng tượng: '+a.img.join('; '):'',gt=kw.length?'. Gợi ý thêm: '+kw.join('; '):'',nt=tx?'. Bạn nói thêm: '+tx:'';
-  if(q.id==='feel')extra.push('CẢM GIÁC CHUNG: '+(lb.join('; ')||'(không chọn)')+im+gt+nt+'.');
-  else if(q.id==='morning')extra.push('LỜI NHẮC MỖI SÁNG, viết tay, ngắn, đặt đẹp trên bảng: '+(lb.map(x=>'"'+x+'"').join('; ')||'(không chọn)')+im+nt+'.');
+  if(q.id==='morning')extra.push('LỜI NHẮC MỖI SÁNG, viết tay, ngắn, đặt đẹp trên bảng: '+(lb.map(x=>'"'+x+'"').join('; ')||'(không chọn)')+im+nt+'.');
   else cell.push('- '+q.area+': '+(lb.join('; ')||'(không chọn ô nào)')+im+gt+nt+'.')});
  return[
   `Hãy vẽ cho mình MỘT bức ảnh "bảng tầm nhìn" (vision board) khổ dọc, tỉ lệ 3:4, chất lượng cao, cho mốc: ${date}.`,
   '',
   `1) PHONG CÁCH (mô phỏng thật sát kiểu "${t.name}")`,
   `- ${t.desc}.`,
+  ...(S.tones.length?[`- Tông màu chủ đạo của bảng: ${S.tones.join('; ')}.`]:[]),
   '',
   '2) THÔNG TIN CÁ NHÂN',
   `- Tên ghi to, rõ, đẹp ở chỗ nổi bật nhất: "${name}"`,
