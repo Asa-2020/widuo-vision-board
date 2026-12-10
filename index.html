@@ -572,7 +572,7 @@ const QS=[
   ['📅','Mỗi ngày học một chút, đều đặn','lịch đánh dấu, sổ tay'],
   ['👥','Học cùng lớp và cùng bạn','lớp học nhỏ, nhóm bạn']]},
  {id:'give',area:'Đóng góp',t:'Bạn muốn giúp ai và giúp bằng cách nào?',lead:'Chọn những điều bạn muốn trao đi.',o:[
-  ['🌱','Giúp những người mới bắt đầu bớt lạc đường','bàn tay chỉ đường, la bàn'],
+  ['🌱','Giúp những người mới bắt đầu bớt bỡ ngỡ','bàn tay chỉ đường, la bàn'],
   ['👩‍👧','Giúp các mẹ và các con','mẹ và con, bàn ăn'],
   ['🏘️','Giúp mọi người quanh nơi mình sống','xóm làng, buổi gặp mặt'],
   ['💬','Chia sẻ điều mình biết','buổi chia sẻ, sổ tay'],
@@ -686,7 +686,7 @@ const KWPOOL=['Bình an','Tự do','Sáng tạo','Kiên trì','Yêu thương','K
 function kwPicker(pool,sel,label,onChange){
  let pg=0;const per=8,pages=Math.ceil(pool.length/per);
  const box=h('div',{class:'kwp'}),chips=h('div',{class:'chips',role:'group','aria-label':label});
- const inp=h('input',{type:'text',placeholder:'Từ khóa của riêng bạn',maxlength:'60','aria-label':'Thêm từ khóa của riêng bạn'});
+ const inp=h('input',{type:'text',placeholder:'Từ khóa của riêng bạn',maxlength:'150','aria-label':'Thêm từ khóa của riêng bạn'});
  const draw=()=>{const items=pool.slice(pg*per,pg*per+per);const extra=sel.filter(x=>!items.includes(x));
   chips.replaceChildren(...[...items,...extra].map(x=>h('button',{class:'chip',type:'button','aria-pressed':sel.includes(x)?'true':'false',onclick:function(){const p=sel.indexOf(x);if(p>=0)sel.splice(p,1);else sel.push(x);this.setAttribute('aria-pressed',sel.includes(x)?'true':'false');onChange&&onChange()}},x.charAt(0).toUpperCase()+x.slice(1))))};
  const add=()=>{const v=inp.value.trim();if(!v)return;if(!sel.includes(v))sel.push(v);inp.value='';draw();onChange&&onChange()};
@@ -807,7 +807,7 @@ function p4(){
    const p=A.sel.indexOf(i);if(p>=0)A.sel.splice(p,1);else A.sel.push(i);this.setAttribute('aria-pressed',A.sel.includes(i)?'true':'false');
    cnt.textContent=A.sel.length?`Bạn đã chọn ${A.sel.length} ô`:'Chưa chọn ô nào';save()}},
    ico('oi',o[0]),h('span',{class:'tx'},h('span',{class:'ot'},o[1])))));
- const ta=h('textarea',{id:'oth',placeholder:'Điều của riêng bạn. Bạn gõ, hoặc bấm micro rồi nói thoải mái, nói dài cũng được.',maxlength:'600'});ta.value=A.txt||'';
+ const ta=h('textarea',{id:'oth',placeholder:'Điều của riêng bạn. Bạn gõ, hoặc bấm micro rồi nói thoải mái, nói dài cũng được.',maxlength:'2000'});ta.value=A.txt||'';
  ta.addEventListener('input',()=>{A.txt=ta.value;save()});
  panel.append(h('div',{class:'prog'},h('div',{class:'bar2',style:'width:'+pct+'%'})),
   h('p',{class:'eyebrow'},`${Q.area} · câu ${qn+1}/${NQ}`),h('h2',null,Q.t),h('p',{class:'lead'},Q.lead),
@@ -900,7 +900,7 @@ function buildPrompt(){
  const t=TPLS.find(x=>x.id===S.tpl)||TPLS[0];
  const name=S.name.trim()||'[tên của bạn]',date=S.date.trim()||'năm tới';
  const cell=[],extra=[];
- QS.forEach((q,i)=>{const a=S.q[i],lb=a.sel.map(k=>q.o[k][1]),kw=a.sel.map(k=>q.o[k][2]),tx=a.txt.trim().replace(/\s+/g,' ').slice(0,400);
+ QS.forEach((q,i)=>{const a=S.q[i],lb=a.sel.map(k=>q.o[k][1]),kw=a.sel.map(k=>q.o[k][2]),tx=a.txt.trim().replace(/\s+/g,' ').slice(0,1500);
   if(!lb.length&&!tx&&!a.img.length)return;
   const im=a.img.length?(q.id==='morning'?'. Lời nhắc hiện ra trên: ':'. Hình ảnh bạn đang tưởng tượng: ')+a.img.join('; '):'',gt=kw.length?'. Gợi ý thêm: '+kw.join('; '):'',nt=tx?'. Bạn nói thêm: '+tx:'';
   if(q.id==='morning')extra.push('LỜI NHẮC MỖI SÁNG, viết tay, ngắn, đặt đẹp trên bảng: '+(lb.map(x=>'"'+x+'"').join('; ')||'(không chọn)')+im+nt+'.');
