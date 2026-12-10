@@ -797,7 +797,7 @@ const IMGKW={
  learn:['chồng sách','sổ tay ghi chép','laptop đang học','lớp học nhỏ','khóa học trực tuyến','thư viện','tai nghe học ngoại ngữ','bảng ghi chú','chứng chỉ nhỏ','buổi thực hành','người hướng dẫn ngồi cạnh','bút và giấy trắng','trợ lý AI trên màn hình','ghi âm bài giảng','buổi hội thảo','cây non đang lớn'],
  give:['đôi tay trao nhau','buổi chia sẻ','hộp quà tự làm','bữa ăn chia sẻ','cuốn sách trao tặng','nụ cười người nhận','nhóm tình nguyện','cầm tay chỉ việc','lớp học miễn phí','phong bì thiện nguyện','góp quỹ','cây trồng tặng','bàn trà lắng nghe','sổ hướng dẫn','giỏ quà nhỏ','thư tay'],
  space:['nhà nhỏ có vườn','hiên nhà ngập nắng','cửa sổ nhìn ra cây','góc đọc sách','bàn làm việc gọn gàng','ban công cây xanh','căn bếp ấm','sân vườn buổi sáng','ngôi nhà gỗ','phòng khách đèn vàng','hồ nước trước nhà','hiên có xích đu','bàn trà ngoài sân','ngôi nhà bên biển','lối đi lát đá','phòng ngủ ngập nắng'],
- morning:['bình minh qua cửa sổ','tách trà nóng','cuốn sổ nhỏ','bàn tay đón nắng','chậu cây xanh','ly nước ấm','bó hoa tươi','cửa sổ mở','tờ lịch mới','bữa sáng nhỏ','giấy nhớ viết tay','đôi dép trước hiên','tia nắng đầu tiên','tiếng chim hót','bản nhạc nhẹ','chạy bộ buổi sớm']};
+ morning:['bảng đen nhỏ ở góc bếp','dòng chữ trên mặt gương','tấm thiệp nhỏ để bàn','khung gỗ treo tường, chữ thư pháp','dây đèn nhỏ kẹp các tấm thiệp','tách trà in sẵn chữ','chữ xếp bằng hoa và lá','tấm biển gỗ ngoài hiên']};
 
 function p4(){
  const qn=S.sub,Q=QS[qn],A=S.q[qn];
@@ -813,8 +813,8 @@ function p4(){
   h('p',{class:'eyebrow'},`${Q.area} · câu ${qn+1}/${NQ}`),h('h2',null,Q.t),h('p',{class:'lead'},Q.lead),
   opts,cnt,
   h('label',{class:'f',for:'oth'},'Hoặc nói điều của riêng bạn (có thể nói dài)'),micField(ta),
-  h('div',{class:'card pic'},h('h3',null,'Hình ảnh sát nhất bạn đang tưởng tượng'),
-   h('p',{class:'q'},'Nhắm mắt lại một chút. Với những điều bạn vừa chọn, bạn thấy hình ảnh nào? Chọn bao nhiêu cũng được. Chưa có hình bạn muốn thì bấm "Đổi gợi ý khác" hoặc tự thêm.'),
+  h('div',{class:'card pic'},h('h3',null,Q.id==='morning'?'Bạn muốn lời nhắc hiện ra như thế nào?':'Hình ảnh sát nhất bạn đang tưởng tượng'),
+   h('p',{class:'q'},Q.id==='morning'?'Chọn nơi bạn muốn thấy lời nhắc của mình. Chọn bao nhiêu cũng được. Chưa có cách bạn thích thì bấm "Đổi gợi ý khác" hoặc tự thêm.':'Nhắm mắt lại một chút. Với những điều bạn vừa chọn, bạn thấy hình ảnh nào? Chọn bao nhiêu cũng được. Chưa có hình bạn muốn thì bấm "Đổi gợi ý khác" hoặc tự thêm.'),
    kwPicker(IMGKW[Q.id],A.img,'Hình ảnh bạn tưởng tượng',save)),
   h('p',{class:'note'},'Câu nào chưa muốn trả lời thì bạn bỏ qua, không sao cả.'))}
 
@@ -902,7 +902,7 @@ function buildPrompt(){
  const cell=[],extra=[];
  QS.forEach((q,i)=>{const a=S.q[i],lb=a.sel.map(k=>q.o[k][1]),kw=a.sel.map(k=>q.o[k][2]),tx=a.txt.trim().replace(/\s+/g,' ').slice(0,400);
   if(!lb.length&&!tx&&!a.img.length)return;
-  const im=a.img.length?'. Hình ảnh bạn đang tưởng tượng: '+a.img.join('; '):'',gt=kw.length?'. Gợi ý thêm: '+kw.join('; '):'',nt=tx?'. Bạn nói thêm: '+tx:'';
+  const im=a.img.length?(q.id==='morning'?'. Lời nhắc hiện ra trên: ':'. Hình ảnh bạn đang tưởng tượng: ')+a.img.join('; '):'',gt=kw.length?'. Gợi ý thêm: '+kw.join('; '):'',nt=tx?'. Bạn nói thêm: '+tx:'';
   if(q.id==='morning')extra.push('LỜI NHẮC MỖI SÁNG, viết tay, ngắn, đặt đẹp trên bảng: '+(lb.map(x=>'"'+x+'"').join('; ')||'(không chọn)')+im+nt+'.');
   else cell.push('- '+q.area+': '+(lb.join('; ')||'(không chọn ô nào)')+im+gt+nt+'.')});
  return[
