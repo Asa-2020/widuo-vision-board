@@ -494,6 +494,7 @@ input[type=text],textarea{border-color:#e4d9f0}
 .bigcopy i{display:block;font:500 14px/1.3 var(--sans);font-style:normal;opacity:.95;margin-top:3px}
 @media(prefers-reduced-motion:no-preference){.bigcopy{animation:pulse 2.2s ease-in-out infinite}@keyframes pulse{50%{transform:scale(1.03)}}}
 .opt .oi,.gic,.pin{background:radial-gradient(circle at 30% 25%,#fffbe6,#ffefa8)}
+.bar #back.arw{border:2.5px solid #0e7c80;color:#0e7c80;background:#fff;display:inline-flex;align-items:center;justify-content:center;padding:8px 12px;min-height:44px}.bar #back.arw:active{background:#e6f6f4}
 </style>
 </head>
 <body>
@@ -739,7 +740,7 @@ function renderSteps(){
  nx.textContent=['Bắt đầu','Tiếp tục','Bắt đầu trả lời',S.sub>=NQ-1?'Xem lộ trình':'Câu tiếp theo','Mở quà','Chép câu lệnh vẽ ảnh'][S.step]||'Tiếp tục';
  const q3=S.step===3;$('#hint').textContent='';$('#hint').style.display=q3?'none':'';
  const sk=$('#skip');sk.style.display=q3?'':'none';sk.onclick=subNext;
- const bk=$('#back');bk.textContent=q3?'←':'Quay lại';bk.setAttribute('aria-label','Quay lại');bk.style.minWidth=q3?'46px':''}
+ const bk=$('#back');if(q3)bk.innerHTML='<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';else bk.textContent='Quay lại';bk.classList.toggle('arw',q3);bk.setAttribute('aria-label','Quay lại');bk.style.minWidth=q3?'46px':''}
 function go(i){S.step=Math.max(0,Math.min(STEPS.length-1,i));save();render();window.scrollTo({top:0,behavior:'auto'})}
 function subNext(){if(S.sub>=NQ-1){go(4);return}S.sub++;save();render();window.scrollTo({top:0,behavior:'auto'})}
 function subPrev(){if(S.sub<=0){go(2);return}S.sub--;save();render();window.scrollTo({top:0,behavior:'auto'})}
