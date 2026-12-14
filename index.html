@@ -812,7 +812,7 @@ function p4(){
  panel.append(h('div',{class:'prog'},h('div',{class:'bar2',style:'width:'+pct+'%'})),
   h('p',{class:'eyebrow'},`${Q.area} · câu ${qn+1}/${NQ}`),h('h2',null,Q.t),h('p',{class:'lead'},Q.lead),
   opts,cnt,
-  h('label',{class:'f',for:'oth'},'Hoặc nói điều của riêng bạn (có thể nói dài)'),micField(ta),
+  h('label',{class:'f',for:'oth'},'Hoặc nói điều của riêng bạn (nói càng cụ thể, có tên gọi, có số liệu cụ thể càng tốt)'),micField(ta),
   h('div',{class:'card pic'},h('h3',null,Q.id==='morning'?'Bạn muốn lời nhắc hiện ra như thế nào?':'Hình ảnh sát nhất bạn đang tưởng tượng'),
    h('p',{class:'q'},Q.id==='morning'?'Chọn nơi bạn muốn thấy lời nhắc của mình. Chọn bao nhiêu cũng được. Chưa có cách bạn thích thì bấm "Đổi gợi ý khác" hoặc tự thêm.':'Nhắm mắt lại một chút. Với những điều bạn vừa chọn, bạn thấy hình ảnh nào? Chọn bao nhiêu cũng được. Chưa có hình bạn muốn thì bấm "Đổi gợi ý khác" hoặc tự thêm.'),
    kwPicker(IMGKW[Q.id],A.img,'Hình ảnh bạn tưởng tượng',save)),
