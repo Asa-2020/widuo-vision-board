@@ -351,7 +351,7 @@ textarea.big{min-height:170px;max-height:260px}
 .zalo .zqr{flex:none;width:112px;height:112px;background:#fff;border-radius:14px;padding:6px;display:block;box-shadow:0 6px 14px -8px rgba(60,60,120,.4)}
 .zalo .zqr svg{width:100%;height:100%;display:block}
 .zalo p{margin:0 0 6px;font:500 14px/1.55 var(--sans);color:#3f3a58}
-.zalo p b{color:#2a6fb0}
+.zalo p b{color:#3f2a5e}.zalo .zintro{margin-bottom:8px;color:#3f2a5e}
 .zalo .zlink{display:block;font:600 12px/1.4 var(--sans);color:#2a6fb0;word-break:break-all}/* thanh nút nằm cuối trang, không cố định */
 .bar{position:static!important;background:transparent!important;border-top:0!important;backdrop-filter:none!important;padding:8px 18px 28px!important}
 body{padding-bottom:24px!important}.ctop{display:flex!important;align-items:center;justify-content:center;gap:10px}
@@ -979,7 +979,7 @@ function p7(){
   h('div',{class:'row2'},copy,open),msg,
   (()=>{const m=h('p',{class:'llmsg',role:'status'});return h('div',{class:'loveletter'},ico('ll','💌'),h('div',null,h('p',{class:'llt'},'Hãy dành cho bản thân một ',h('strong',{class:'big1'},'món quà'),' ý nghĩa nữa, đó là: ',h('strong',{class:'big2'},'bức thư yêu thương'),' gửi từ tương lai'),
    h('button',{class:'btn gold',type:'button',onclick:()=>{m.textContent='Bạn giữ lại bảng tầm nhìn vừa làm nhé, bước sau sẽ dùng đến.'}},'Làm tiếp Love Letter'),m))})(),
-  (()=>{const url='https://zalo.me/g/zcwpcjagdsgtx8djn1x4';const qa=h('a',{class:'zqr',href:url,target:'_blank',rel:'noopener','aria-label':'Mở nhóm Zalo'});qa.innerHTML=qrSvg(url,'#2d2a3a','#ffffff');return h('div',{class:'zalo'},qa,h('div',null,h('p',null,'Tham gia nhóm Zalo để nhận thêm những ',h('b',null,'món quà ý nghĩa'),' giúp hành trình khởi sự của bạn đơn giản hơn nhé.'),h('a',{class:'zlink',href:url,target:'_blank',rel:'noopener'},'https://zalo.me/g/zcwpcjagdsgtx8djn1x4')))})(),
+  (()=>{const url='https://zalo.me/g/zcwpcjagdsgtx8djn1x4';const qa=h('a',{class:'zqr',href:url,target:'_blank',rel:'noopener','aria-label':'Mở nhóm Zalo'});qa.innerHTML=qrSvg(url,'#2d2a3a','#ffffff');return h('div',{class:'zalo'},qa,h('div',null,h('p',{class:'zintro'},h('b',null,'Wi.Duo'),' - chương trình đồng hành giúp người mới khởi sự tháo gỡ các rào cản công nghệ và làm rõ hướng đi. Chương trình được phát triển từ lớp 300DNS của WIPA.'),h('p',null,'Tham gia nhóm Zalo để nhận thêm những ',h('b',null,'món quà ý nghĩa'),' giúp hành trình khởi sự của bạn đơn giản hơn nhé.'),h('a',{class:'zlink',href:url,target:'_blank',rel:'noopener'},'https://zalo.me/g/zcwpcjagdsgtx8djn1x4')))})(),
   h('div',{class:'row',style:'margin-top:18px'},h('button',{class:'btn',type:'button',onclick:()=>go(5)},'Xem lại thư chúc mừng'),h('button',{class:'btn',type:'button',id:'reset'},'Làm lại từ đầu')));
  let armed=false;el('reset').onclick=function(){if(!armed){armed=true;this.textContent='Bấm lần nữa để xóa hết và làm lại';return}try{localStorage.removeItem(KEY)}catch(e){}location.reload()}}
 
