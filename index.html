@@ -743,7 +743,7 @@ function renderSteps(){
 function go(i){S.step=Math.max(0,Math.min(STEPS.length-1,i));save();render();window.scrollTo({top:0,behavior:'auto'})}
 function subNext(){if(S.sub>=NQ-1){go(4);return}S.sub++;save();render();window.scrollTo({top:0,behavior:'auto'})}
 function subPrev(){if(S.sub<=0){go(2);return}S.sub--;save();render();window.scrollTo({top:0,behavior:'auto'})}
-$('#back').onclick=()=>S.step===3?subPrev():go(S.step-1);$('#next').onclick=()=>S.step===3?subNext():go(S.step+1);
+$('#back').onclick=()=>S.step===3?subPrev():go(S.step-1);$('#next').onclick=()=>{if(S.step===3)return subNext();if(S.step===2)S.sub=0;go(S.step+1)};
 function render(){stopMic();renderSteps();panel.replaceChildren();[p1,p2,p3,p4,p5,p6,p7][S.step]()}
 function field(label,id,val,onin,ph){const i=h('input',{id,type:'text',placeholder:ph||''});i.value=val;i.addEventListener('input',()=>{onin(i.value);save()});return[h('label',{class:'f',for:id},label),i]}
 
